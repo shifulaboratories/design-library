@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview</title>
+    <style>
+      html { scrollbar-width: none; }
+      html.dark { color-scheme: dark; }
+      body { margin: 0; min-height: 100vh; background: var(--background, #fff); color: var(--foreground, #111); }
+      #root { box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+      #root.padded { padding: 24px; }
+      #root > div > * { margin-inline: auto; }
+      #root > .small { width: fit-content; margin-inline: auto; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  </head>
+  <body>
+    <div id="root"><div></div></div>
+    <script type="module" src="frame.js"></script>
+  </body>
+</html>

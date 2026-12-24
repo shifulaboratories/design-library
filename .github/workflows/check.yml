@@ -1,0 +1,27 @@
+# Tests the tool. Copies of the template don't need it.
+name: Check
+on:
+  pull_request:
+    paths: ["tool/**", library.mjs]
+jobs:
+  check:
+    if: github.repository == 'shifulaboratories/design-library'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: tool
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tool/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: library.mjs is made from tool/
+        run: git diff --exit-code --stat ../library.mjs

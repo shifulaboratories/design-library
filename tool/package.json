@@ -1,0 +1,23 @@
+{
+  "name": "design-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "The source of library.mjs. You don't need this folder to use the library.",
+  "scripts": {
+    "build": "node bundle.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node bundle.mjs && tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
