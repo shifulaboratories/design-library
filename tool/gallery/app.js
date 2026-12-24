@@ -862,7 +862,7 @@ function begin() {
   } },
     h("div", {}, h("label", { class: "ask", for: "name" }, "What is your company called?"), h("input", { id: "name", name: "name", class: "name", required: true, maxlength: "40", autocomplete: "organization", placeholder: "Acme", autofocus: true })),
     h("fieldset", {}, h("legend", {}, "Start from a look"), h("div", { class: "picks" }, styles.map((s, n) => h("label", { class: "pick", style: { "--b": s.look[0], "--f": s.look[1], "--p": s.look[2], "--r": s.look[4], "--face": s.look[5] } }, h("input", { type: "radio", name: "style", value: s.slug, checked: n === 0, onchange: () => look(s) }), h("span", { class: "card" }, h("span", {}, s.title, h("i")), h("small", {}, s.description)))))),
-    h("fieldset", {}, h("legend", {}, "And some components"), h("div", { class: "sets" }, sets.map((s, n) => h("label", { class: "pick" }, h("input", { type: "checkbox", name: "sets", value: s.slug, checked: n < 2 }), h("span", { class: "card" }, h("span", {}, s.title), h("small", {}, s.description)))))),
+    h("fieldset", {}, h("legend", {}, "And what to start with"), h("div", { class: "sets" }, sets.map((s, n) => h("label", { class: "pick" }, h("input", { type: "checkbox", name: "sets", value: s.slug, checked: n < 2 }), h("span", { class: "card" }, h("span", {}, s.title), h("small", {}, s.description)))))),
     h("div", { class: "end" }, button, status),
   );
   document.body.prepend(form);

@@ -14,5 +14,5 @@ await build({
   legalComments: "eof",
   define: { VERSION: JSON.stringify(version) },
   plugins: [{ name: "gallery", setup: (b) => b.onLoad({ filter: /\/gallery\/[^/]+$/ }, async ({ path }) => ({ contents: await readFile(path, "utf8"), loader: "text" })) }],
-  banner: { js: '#!/usr/bin/env node\n// Internal Design Library. MIT licence. Made from the files in tool/: https://github.com/shifulaboratories/design-library\nimport { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
+  banner: { js: '#!/usr/bin/env node\n// Design Library. MIT licence. Made from the files in tool/: https://github.com/shifulaboratories/design-library\nimport { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
 });

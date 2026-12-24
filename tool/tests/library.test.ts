@@ -27,7 +27,8 @@ describe("a company's library", () => {
     const { data } = await page.get("/data/library.json");
     assert.equal(data.name, "Acme");
     assert.equal(data.style, "cobalt");
-    assert.match(olivia.read("skills/make-it-ours/SKILL.md")!, /^---\nname: make-it-ours\n/);
+    assert.match(olivia.read("guides/house-rules.md")!, /^---\n/);
+    assert.ok(!existsSync(join(olivia.root, "skills")), "skills are only added when asked for");
     assert.equal(git(olivia.root, "rev-parse", "HEAD"), git(acme.github, "rev-parse", "main"));
     assert.equal(git(olivia.root, "status", "--porcelain"), "");
   });

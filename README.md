@@ -1,6 +1,6 @@
-# Internal Design Library
+# Design Library
 
-Your company's own design library, in your own GitHub repository. It holds your components, styles, design skills and guides, and your agents build from it.
+Your company's own design library, in your own GitHub repository. It holds your components, styles and rules, and your agents build from it.
 
 - **Copy a component from any site, say "add this one".** A link, a shadcn command or pasted code all work. What the component needs comes along.
 - **Every agent builds in your style.** Claude Code, Cursor, Codex and others get your colours, your rules and your components before they write a page.
@@ -100,8 +100,8 @@ When someone may not change the library directly, their agent opens a request on
 library.json              Its name, its usual style
 components/button/        The code, an example, and component.json
 styles/cobalt/            style.json, and rules.md on how to use it
-skills/design-review/     SKILL.md, the format Claude and others use
 guides/house-rules.md     Written advice. "always: true" is read before every build
+skills/                   Optional. SKILL.md files, the format Claude and others use
 extensions/               Your own additions to the tool, if any
 registry.json             Made by the tool, for the shadcn command
 design.md, design.css     Made by the tool, for agents without it

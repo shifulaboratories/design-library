@@ -32,10 +32,10 @@ const line = (m: Meta) => `- ${m.name} (${m.kind}): ${m.description || m.title}$
 const list = (names: string[]) => names.join(", ");
 
 function instructions({ library: { settings }, mayWrite }: McpContext) {
-  return `${settings.name} is this company's own design library: its components, styles, design skills and guides.
+  return `${settings.name} is this company's own design library: its components, styles, guides and skills.
 
 Building or changing any page, screen or component for this company:
-1. Call start_building first, with what you are about to make. It returns the company's style, its rules, the skills that apply and the components that fit.
+1. Call start_building first, with what you are about to make. It returns the company's style, its rules and the components that fit.
 2. Use the library's components. Get their code with get_item. Only write a new one when nothing fits.
 3. Run check_code on what you wrote and fix what it finds.
 For a report, proposal, deck or any page outside a project, call start_building with page: true. It gives you a stylesheet to build from.
@@ -44,7 +44,7 @@ ${
     ? `
 Changing the library:
 - "Add this to our library", with a link, an install command or a name like @shifu/button: call add_component. With pasted code: call save_component.
-- After adding something from another site, offer to change it to match the company's style, following the skill "make-it-ours" if the library has it.
+- After adding something from another site, offer to change it to match the company's style.
 - When the person corrects how your work looks or reads, and it would hold next time too, offer to keep it with save_rule, so nobody has to say it twice.
 - When you build something reusable that the library lacks, offer to save it. Don't add or remove things nobody asked for.
 - Tell the person what the tools say about licences and about changes that wait on GitHub.`
@@ -79,7 +79,7 @@ export function mcpServer(ctx: McpContext) {
   tool(
     "start_building",
     "Start building",
-    "Call this before designing or building any interface for this company. Returns its style (colours, type, corners as CSS), its rules, the design skills that apply and the components that fit the task.",
+    "Call this before designing or building any interface for this company. Returns its style (colours, type, corners as CSS), its rules, any skills it has and the components that fit the task.",
     z.object({
       task: z.string().max(500).optional().describe("What you are about to make, in plain words: 'pricing page for the new plan'."),
       page: z.boolean().default(false).describe("True for a page on its own, in plain HTML: a report, proposal, deck or landing page outside any project."),
@@ -101,7 +101,7 @@ export function mcpServer(ctx: McpContext) {
         !style ? "This library has no style yet. Keep the look the project already has." : page ? [`# Style: ${style.title}`, style.description, plain(style.data.rules ?? "")].filter(Boolean).join("\n") : styleText(style),
         styles.length && !page ? `Other styles: ${list(styles.map((s) => s.name))}` : "",
         ...guides.map((g) => `\n# ${g.title}\n${plain(g.data.content)}`),
-        of("skill").length ? `\n# Skills\nWhen one applies, read it with get_item and follow it.\n${of("skill").map(line).join("\n")}` : "",
+        of("skill").length ? `\n# Skills\nOptional help. Read one with get_item when it would add something you lack.\n${of("skill").map(line).join("\n")}` : "",
         of("guide").some((g) => !g.always) ? `\n# More guides\n${of("guide").filter((g) => !g.always).map(line).join("\n")}` : "",
         page ? `\n# The page\nCopy ${join(library.root, "design.css")} next to the page and link to it. If it has to be one file, put design.css into a <style> with a command.\n${pageHelp(settings)}\n\nLook at the page at 1440 and 390 pixels wide before you hand it over. Finish with check_code.` : "",
         page ? "" : fit.length ? `\n# Components that fit "${task}"\n${fit.map(line).join("\n")}` : "",

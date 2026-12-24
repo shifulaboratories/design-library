@@ -19,7 +19,7 @@ import { Refusal } from "./types";
 
 declare const VERSION: string;
 const LATEST = "https://raw.githubusercontent.com/shifulaboratories/design-library/main/library.mjs";
-const HELP = `Internal Design Library ${VERSION}
+const HELP = `Design Library ${VERSION}
 
   node library.mjs            Open the gallery
   node library.mjs setup      Set up a new library without the gallery. See below
@@ -33,6 +33,7 @@ const HELP = `Internal Design Library ${VERSION}
 Setting up:  node library.mjs setup "Acme" --style cobalt --with basics,website
   Styles:      ${STYLES.map((s) => s.slug).join(", ")}
   Components:  ${COMPONENT_SETS.map((s) => s.slug).join(", ")}
+  Optional:    skills
 `;
 
 const tool = fileURLToPath(import.meta.url);
@@ -76,7 +77,7 @@ async function main() {
     if (!name || name.startsWith("-")) throw new Refusal(`Give it a name: node library.mjs setup "Acme"`);
     if (library.ready) throw new Refusal(`This library is already set up, as ${library.settings.name}.`);
     const sets = option("--with").split(",").filter(Boolean);
-    const unknown = [...sets.filter((s) => !COMPONENT_SETS.some((c) => c.slug === s)), ...(option("--style") && !STYLES.some((s) => s.slug === option("--style")) ? [option("--style")] : [])];
+    const unknown = [...sets.filter((s) => s !== "skills" && !COMPONENT_SETS.some((c) => c.slug === s)), ...(option("--style") && !STYLES.some((s) => s.slug === option("--style")) ? [option("--style")] : [])];
     if (unknown.length) throw new Refusal(`There is no ${unknown.join(" or ")} to start with. Run node library.mjs help to see what there is.`);
     const { outcome, notes, names } = await actions(library, fetcher, tool).setup({ name, style: option("--style") || "soft", sets });
     for (const n of notes ?? []) console.log(n);
@@ -112,7 +113,7 @@ async function main() {
   } else if (command === "update") {
     const got = await fetch(LATEST, { signal: AbortSignal.timeout(30_000) });
     const text = await got.text();
-    if (!got.ok || !text.includes("Internal Design Library")) throw new Refusal("The newest version couldn't be downloaded. Try again later.");
+    if (!got.ok || !text.includes("// Design Library.")) throw new Refusal("The newest version couldn't be downloaded. Try again later.");
     if (text === (await readFile(tool, "utf8"))) return console.log(`You have the newest version, ${VERSION}.`);
     await writeFile(tool, text);
     console.log("Updated library.mjs. Look it over with git diff, then commit it so everyone gets it.");

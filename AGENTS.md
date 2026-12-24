@@ -5,7 +5,7 @@ This repository is a company's design library. `library.mjs` is a program that s
 ## Asked to set it up
 
 1. Make sure this folder is a clone that can stay where it is, not a temporary one.
-2. If there is no `library.json`, the library is new. Ask the person what the company is called, which look to start from (soft, cobalt, editorial, field or console) and which components (basics, website, app). Then run `node library.mjs setup "Acme" --style cobalt --with basics,website` with their answers. If they would rather see the looks first, run `node library.mjs`, which opens a page with the same questions.
+2. If there is no `library.json`, the library is new. Ask the person what the company is called, which look to start from (soft, cobalt, editorial, field or console) and which components (basics, website, app). Design skills are optional: add `skills` to the list only if they want them. Then run `node library.mjs setup "Acme" --style cobalt --with basics,website` with their answers. If they would rather see the looks first, run `node library.mjs`, which opens a page with the same questions.
 3. Run `node library.mjs connect`. It adds the library to Claude Code, Codex and Cursor when they are on this computer. For any other agent, add an MCP server that runs `node` with two arguments: the full path of `library.mjs`, and `mcp`.
 4. Tell the person to start a new session, so the tools show up.
 

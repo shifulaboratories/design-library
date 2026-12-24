@@ -18,12 +18,13 @@ export function actions(library: Library, fetcher: () => Fetcher, tool: string):
       const name = text(a.name, 60);
       const style = STYLES.find((s) => s.slug === a.style);
       const sets = COMPONENT_SETS.filter((s) => Array.isArray(a.sets) && a.sets.includes(s.slug));
+      const skills = Array.isArray(a.sets) && a.sets.includes("skills");
       // The name goes in even when the site with the starters can't be reached.
       let outcome = await library.saveSettings({ name }, `Set up ${name}`);
       const refs = [...(style ? [`@shifu/theme-${style.slug}`] : []), ...new Set(sets.flatMap((s) => s.names.map((n) => `@shifu/${n}`)))];
       const got = refs.length ? await fetcher().components(refs, (n) => library.code(n)) : { drafts: [], notes: [], reused: [] };
-      const drafts = [...got.drafts, ...GUIDANCE.filter((g) => !library.getMany([g.name]).length)];
-      if (drafts.length) outcome = await library.save(drafts, "Start with a style, components and skills");
+      const drafts = [...got.drafts, ...GUIDANCE.filter((g) => (g.kind !== "skill" || skills) && !library.getMany([g.name]).length)];
+      if (drafts.length) outcome = await library.save(drafts, "Start with a style, components and rules");
       if (style && library.getMany([style.slug]).length) outcome = await library.saveSettings({ style: style.slug }, `Build in ${style.title}`);
       return { outcome, notes: got.notes, names: drafts.map((d) => d.name) };
     },
@@ -82,4 +83,8 @@ export function actions(library: Library, fetcher: () => Fetcher, tool: string):
     },
   };
 }
-export const starters = () => ({ styles: STYLES, sets: COMPONENT_SETS.map(({ slug, title, description, names }) => ({ slug, title, description, count: names.length })) });
+export const starters = () => ({ styles: STYLES, sets: [
+    ...COMPONENT_SETS.map(({ slug, title, description, names }) => ({ slug, title, description, count: names.length })),
+    { slug: "skills", title: "Design skills", description: "Optional. Step-by-step help with reviews, writing and testing your style.", count: 0 },
+  ],
+});
