@@ -1,0 +1,55 @@
+# Keeps registry.json, design.md and design.css right after edits made on GitHub, and publishes the gallery if GitHub Pages is on.
+name: Library
+on:
+  push:
+    branches: [main]
+    paths: [library.json, "components/**", "styles/**", "skills/**", "guides/**"]
+  workflow_dispatch:
+concurrency:
+  group: library
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Update the files made from the others
+        run: |
+          node library.mjs index
+          git add registry.json design.md design.css
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update registry.json, design.md and design.css"
+            git push || echo "This branch is protected. The next change saved with the library's own tools updates it."
+          fi
+  website:
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node library.mjs build site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: publish
