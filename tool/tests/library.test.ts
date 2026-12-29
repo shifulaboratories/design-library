@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { CLASSES, designCss } from "../src/design";
@@ -305,6 +305,20 @@ describe("a public library", () => {
     assert.ok(olivia.read("out/design.css"));
     assert.throws(() => olivia.run("build", "."));
   });
+});
+
+test("every host's settings build the gallery, even before it is set up", () => {
+  const { olivia, end } = company();
+  const home = join(import.meta.dirname, "../..");
+  const wrangler = JSON.parse(readFileSync(join(home, "wrangler.jsonc"), "utf8").replace(/^\/\/.*$/gm, ""));
+  const vercel = JSON.parse(readFileSync(join(home, "vercel.json"), "utf8"));
+  const netlify = readFileSync(join(home, "netlify.toml"), "utf8");
+  assert.deepEqual([wrangler.build.command, wrangler.assets.directory], ["node library.mjs build", "site"]);
+  assert.deepEqual([vercel.buildCommand, vercel.outputDirectory], ["node library.mjs build", "site"]);
+  assert.match(netlify, /command = "node library\.mjs build"\n {2}publish = "site"/);
+  olivia.run("build");
+  assert.equal(JSON.parse(olivia.read("site/data/library.json")!).ready, false);
+  end();
 });
 
 test("design.css works for a style that lacks things", () => {

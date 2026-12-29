@@ -1,0 +1,4 @@
+# For Netlify. Builds the gallery and publishes it. See "Put it online" in README.md.
+[build]
+  command = "node library.mjs build"
+  publish = "site"
