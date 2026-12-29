@@ -211,8 +211,9 @@ details > div { display: grid; gap: 12px; padding: 4px 0 18px; grid-template-col
 .begin .btn.go { min-height: 56px; border-radius: 28px; padding: 0 30px; font-size: 17px; }
 .begin .end p { color: var(--soft); max-width: 56ch; }
 .sheetlike { max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vw, 80px) 20px 80px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
-.sheetlike > div > h2 { font: 600 clamp(34px, 5vw, 60px) / 1.02 var(--display); letter-spacing: -0.045em; text-wrap: balance; }
-.sheetlike h3 { font: 600 20px/1.2 var(--display); letter-spacing: -0.02em; margin-bottom: 6px; }
+.sheetlike > div > :is(h1, h2) { font: 600 clamp(34px, 5vw, 60px) / 1.02 var(--display); letter-spacing: -0.045em; text-wrap: balance; }
+.sheetlike > div > h1 { margin-bottom: 16px; }
+.sheetlike h3, .sheetlike section > h2 { font: 600 20px/1.2 var(--display); letter-spacing: -0.02em; margin-bottom: 6px; }
 .sheetlike p { color: var(--soft); max-width: 60ch; text-wrap: pretty; }
 .sheetlike section { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .over { overflow: auto; height: 100%; position: relative; }

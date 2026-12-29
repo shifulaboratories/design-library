@@ -5,7 +5,7 @@ Your company's own design library, in your own GitHub repository. It holds your 
 - **Copy a component from any site, say "add this one".** A link, a shadcn command or pasted code all work. What the component needs comes along.
 - **Every agent builds in your style.** Claude Code, Cursor, Codex and others get your colours, your rules and your components before they write a page.
 - **Corrections stick.** Tell your agent once what was wrong. It becomes a rule every agent follows, with an automatic check where one is possible.
-- **Nothing to host.** No server, no account, no database, no cost. It is files in a repository and one program that runs on your computer.
+- **Nothing you have to host.** No server, no database, no cost. It is files in a repository and one program that runs on your computer.
 - **GitHub does the rest.** Who can see it, who can change it, what needs approval and how to undo it are your repository's own settings.
 
 ![The gallery, showing live components in the company's style](docs/gallery.webp)
@@ -106,20 +106,39 @@ extensions/               Your own additions to the tool, if any
 registry.json             Made by the tool, for the shadcn command
 design.md, design.css     Made by the tool, for agents without it
 library.mjs               The tool
+wrangler.jsonc, vercel.json, netlify.toml
+                          For putting the gallery online. Delete what you don't use
 ```
 
 Edit any of these by hand if you like. Run `node library.mjs check` afterwards to see if something is off, and `node library.mjs index` to update the files made from the others.
 
 `tool/`, `docs/` and `.github/workflows/check.yml` are how the tool itself is made. You can delete them from your copy.
 
-## Put the gallery online
+## Put it online
 
-Only if you want to. It needs a public repository, or GitHub Enterprise for a private one:
+The library works without this. Put the gallery online when you want a link to send, for the whole company or for everyone. It is built again each time something is saved.
 
-1. In your repository, open **Settings, Pages** and set the source to **GitHub Actions**.
-2. Save any change. The gallery is published each time the library changes.
+**Starting from nothing?** These make your copy of this repository and put it online in one go. Then clone the copy and run `node library.mjs`.
 
-To host it somewhere else, `node library.mjs build` writes it to `site/` as plain files.
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/shifulaboratories/design-library)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshifulaboratories%2Fdesign-library&project-name=design-library&repository-name=design-library)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/shifulaboratories/design-library)
+
+**Already have a copy?** Import the repository on any of them. The settings are in `wrangler.jsonc`, `vercel.json` and `netlify.toml`; delete the ones you don't use. On any other host for plain files, the build command is `node library.mjs build` and the folder to publish is `site`.
+
+**GitHub Pages** needs a public repository, or a paid GitHub plan for a private one. Open **Settings, Pages**, set the source to **GitHub Actions**, and save any change.
+
+### Who can open it
+
+**A private repository doesn't make the website private.** Anyone with the address can open it until you turn on a login:
+
+| Host | Turn on a login |
+|---|---|
+| Cloudflare | Open the Worker, then **Access**, **Protect this Worker behind Access**, **All traffic**. Free for up to 50 people |
+| Vercel | **Settings, Deployment Protection**, Vercel Authentication, **All Deployments**. For people in your Vercel team |
+| Netlify | **Project configuration, General, Visitor access, Project visibility**, **Private**. On a free plan only the owner can open it |
+
+Components are left out of the website while their licence is unknown or limited. Once a login is on, you can add them: put `--everything` after `node library.mjs build` in your host's file.
 
 ## Keep it up to date
 

@@ -877,6 +877,18 @@ async function refresh() {
   await load();
   kinds();
 }
+/** Online before it is set up, as when a hosting service made the copy. */
+function waiting() {
+  document.title = "Your design library";
+  const line = (text) => h("div", { class: "code line" }, h("pre", {}, text), h("button", { class: "copy", onclick: (e) => copy(e.currentTarget, text) }, "Copy"));
+  const step = (title, ...rest) => h("section", {}, h("h2", {}, title), ...rest);
+  document.body.prepend(h("main", { class: "sheetlike" },
+    h("div", {}, h("h1", {}, "Your library is online. Now make it yours."), h("p", {}, "This page fills itself in as soon as the library is set up. That happens on your computer, which needs git and Node.js 20 or newer.")),
+    step("1. Get your copy", h("p", {}, lib.repo ? "Clone your repository to a folder where it can stay." : "Copy your repository’s address from GitHub, and clone it to a folder where it can stay."), line(`git clone ${lib.repo ?? "https://github.com/your-company/design-library"} design-library`)),
+    step("2. Open it", h("p", {}, "Type your company’s name, pick a look, and connect your agents."), line("cd design-library && node library.mjs")),
+    step("3. Come back here", h("p", {}, "Setting it up saves to GitHub, and this page is built again from what you saved. Anyone with this address can open it unless you turned on a login where it is hosted.")),
+  ));
+}
 async function start() {
   document.title = lib.name;
   worn.name = lib.style;
@@ -919,6 +931,6 @@ addEventListener("keydown", (e) => {
 });
 
 load().then(
-  () => (lib.ready || !lib.local ? start() : begin()),
+  () => (lib.ready ? start() : lib.local ? begin() : waiting()),
   (e) => document.body.prepend(h("main", { class: "sheetlike" }, h("div", {}, h("h2", {}, "The library couldn't be opened.")), h("p", {}, e.message))),
 );
